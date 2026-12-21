@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../data/store_db.dart';
@@ -33,8 +33,16 @@ Future<void> showDebtStatus(BuildContext context, StoreDb db, Map<String, Object
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         Text('${invoice['customer'] ?? 'زبون بدون اسم'} — ${money(invoice['total'] as int)}', textAlign: TextAlign.center),
         const SizedBox(height: 12),
-        RadioListTile<bool>(value: false, groupValue: paid, title: const Text('غير مسدد'), subtitle: const Text('الفلوس بعدها ما وصلت'), onChanged: (value) => setLocal(() => paid = value!)),
-        RadioListTile<bool>(value: true, groupValue: paid, title: const Text('مسدد'), subtitle: const Text('الفلوس وصلت'), onChanged: (value) => setLocal(() => paid = value!)),
+        RadioGroup<bool>(
+          groupValue: paid,
+          onChanged: (value) {
+            if (value != null) setLocal(() => paid = value);
+          },
+          child: Column(children: [
+            RadioListTile<bool>(value: false, title: const Text('غير مسدد'), subtitle: const Text('الفلوس بعدها ما وصلت')),
+            RadioListTile<bool>(value: true, title: const Text('مسدد'), subtitle: const Text('الفلوس وصلت')),
+          ]),
+        ),
       ]),
       actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('إلغاء')), FilledButton(onPressed: () => Navigator.pop(dialogContext, paid), child: const Text('حفظ الحالة'))],
     )),
