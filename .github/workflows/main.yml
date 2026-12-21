@@ -36,6 +36,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Generate Android and iOS runners
+        run: bash tool/generate_platforms.sh
+
       - name: Flutter Diagnostics
         run: |
           flutter --version

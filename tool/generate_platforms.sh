@@ -6,6 +6,10 @@ runner_dir="$(mktemp -d)/runner"
 flutter create --empty --platforms=android,ios --org=com.dukkani --project-name=dukkani_app "$runner_dir"
 cp -R "$runner_dir/android" "$repo_root/android"
 cp -R "$runner_dir/ios" "$repo_root/ios"
+if [[ ! -f "$repo_root/android/app/build.gradle" && ! -f "$repo_root/android/app/build.gradle.kts" ]]; then
+  echo "Flutter did not generate an Android app Gradle file" >&2
+  exit 1
+fi
 
 python3 - "$repo_root" <<'PY'
 from pathlib import Path
